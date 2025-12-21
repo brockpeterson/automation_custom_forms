@@ -1,0 +1,364 @@
+layout:
+  pages:
+    - id: page_general
+      sections:
+        - id: section_project
+          fields:
+            - id: project
+              display: dropDown
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+            - id: text_991de5e1
+              display: text
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: bottom-right
+            - id: link_46e821de
+              display: link
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+        - id: section_deploymentName
+          fields:
+            - id: deploymentName
+              display: textField
+              state:
+                visible: true
+                read-only: true
+              signpostPosition: right-middle
+            - id: text_4340ce40
+              display: text
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+        - id: section_vmname
+          fields:
+            - id: vmname
+              display: textField
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+            - id: text_f1f06b52
+              display: text
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+        - id: section_vcpuCount
+          fields:
+            - id: vcpuCount
+              display: integerField
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+            - id: text_ed0f8b64
+              display: text
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+        - id: section_totalMemoryMB
+          fields:
+            - id: totalMemoryMB
+              display: dropDown
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+            - id: text_16705cd2
+              display: text
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+        - id: section_os
+          fields:
+            - id: os
+              display: radio
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+            - id: text_04780570
+              display: text
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+        - id: section_ip
+          fields:
+            - id: ip
+              display: textField
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+            - id: text_05b03e12
+              display: text
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+        - id: section_47b1840b
+          fields:
+            - id: owner
+              display: textField
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+            - id: text_40ff6073
+              display: text
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+        - id: section_4a373743
+          fields:
+            - id: category
+              display: dropDown
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+            - id: text_2175e7ab
+              display: text
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+        - id: section_56aa3e40
+          fields:
+            - id: description
+              display: textArea
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+            - id: text_a4cdbfcc
+              display: text
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+        - id: section_fda3e2b8
+          fields: []
+      title: General
+schema:
+  project:
+    label: Project
+    type:
+      dataType: string
+      isMultiple: false
+    valueList:
+      id: projects
+      type: scriptAction
+    constraints:
+      required: true
+  text_991de5e1:
+    signpost: ''
+    type:
+      dataType: string
+    default: >-
+      This is the project the VM will go into, select a Project from the
+      dropdown
+    constraints: {}
+  link_46e821de:
+    label: VCF Auomation Projects
+    type:
+      dataType: string
+    default: >-
+      https://techdocs.broadcom.com/us/en/vmware-cis/aria/aria-automation/8-18/assembler-on-prem-using-and-managing-master-map-8-18/map-head-projects-adding-and-managing-projects/projects-how-do-i-add-a-project-for-my-development-team.html
+  deploymentName:
+    label: Deployment Name
+    type:
+      dataType: string
+      isMultiple: false
+    default:
+      bind: vmname
+    constraints:
+      required: true
+      max-value: 900
+      match: vmname
+  text_4340ce40:
+    type:
+      dataType: string
+    default: >-
+      This will be the VCFA Deployment Name which will be auto-generated based
+      on VM Name
+    constraints: {}
+  vmname:
+    label: VM Name (shortname)
+    description: VM Name (shortname)
+    type:
+      dataType: string
+      isMultiple: false
+    default: ''
+    constraints:
+      required: true
+  text_f1f06b52:
+    type:
+      dataType: string
+    default: This is the VM Name (shortname) and cannot include "."
+    constraints: {}
+  vcpuCount:
+    label: vCPU being requested
+    description: Number of vCPUs
+    signpost: ''
+    type:
+      dataType: integer
+      isMultiple: false
+    default: 2
+    constraints:
+      min-value: 2
+      max-value: 32
+  text_ed0f8b64:
+    type:
+      dataType: string
+    default: >-
+      Number of vCPUs being requested: minimum is 2 and maximum is 16, if you
+      need more contact your VCFA Administrator
+    constraints: {}
+  totalMemoryMB:
+    label: Memory being requested (MB)
+    description: Memory in MB
+    signpost: ''
+    type:
+      dataType: integer
+      isMultiple: false
+    default: 4096
+    valueList:
+      - value: 4096
+        label: '4096'
+      - value: 8192
+        label: '8192'
+      - value: 12288
+        label: '12288'
+      - value: 16384
+        label: '16384'
+      - value: 20480
+        label: '20480'
+      - value: 24576
+        label: '24576'
+      - value: 28672
+        label: '28672'
+      - value: 32768
+        label: '32768'
+    constraints:
+      min-value: 4096
+      max-value: 32768
+  text_16705cd2:
+    type:
+      dataType: string
+    default: >-
+      Amount of Memory being requested: minimum is 4GB and maximum is 32GB, if
+      you need more contant your VCFA Administrator
+    constraints: {}
+  os:
+    label: OS for VM
+    description: OS
+    signpost: ''
+    type:
+      dataType: string
+      isMultiple: false
+    default: Windows 2022
+    valueList:
+      - value: CentOS Linux 7
+        label: CentOS Linux 7
+      - value: CentOS Linux 8
+        label: CentOS Linux 8
+      - value: Debian Linux 12
+        label: Debian Linux 12
+      - value: Oracle Linux 9
+        label: Oracle Linux 9
+      - value: RHEL 7
+        label: RHEL 7
+      - value: Rocky Linux 9
+        label: Rocky Linux 9
+      - value: Windows 2025
+        label: Windows 2025
+      - value: Windows 2022
+        label: Windows 2022
+  text_04780570:
+    type:
+      dataType: string
+    default: >-
+      This will be the VM OS, if you need a different OS contant your VCFA
+      Administrator
+    constraints: {}
+  ip:
+    label: IP of VM
+    description: IP of VM
+    type:
+      dataType: string
+      isMultiple: false
+    constraints:
+      required: true
+  text_05b03e12:
+    type:
+      dataType: string
+    default: >-
+      This will be the VM IP, if you need a specific IP contact your VCFA
+      Administrator
+    constraints: {}
+  owner:
+    label: Owner of VM
+    description: Owner of VM (please use email address)
+    signpost: ''
+    type:
+      dataType: string
+      isMultiple: false
+    constraints:
+      required: true
+      pattern:
+        value: ^.*@.*$
+        message: ''
+  text_40ff6073:
+    type:
+      dataType: string
+    default: >-
+      Owner of the VM, please use your email address here.  This will be
+      presented as a VM Tag
+    constraints: {}
+  category:
+    label: Category of VM
+    description: Category of VM
+    type:
+      dataType: string
+      isMultiple: false
+    default: TEST
+    valueList:
+      - value: TEST
+        label: TEST
+      - value: DEVELOPMENT
+        label: DEVELOPMENT
+      - value: PRODUCTION
+        label: PRODUCTION
+  text_2175e7ab:
+    type:
+      dataType: string
+    default: >-
+      Category of VM: TEST, DEVELOPMENT, or PRODUCTION.  This will be presented
+      as a VM Tag
+    constraints: {}
+  description:
+    label: Description of VM
+    type:
+      dataType: string
+      isMultiple: false
+    constraints:
+      max-value: 256
+  text_a4cdbfcc:
+    type:
+      dataType: string
+    default: Brief desription of what this VM will be used for
+    constraints: {}
+options:
+  externalValidations: []
