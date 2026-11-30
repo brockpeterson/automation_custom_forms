@@ -1,0 +1,391 @@
+layout:
+  pages:
+    - id: page_general
+      sections:
+        - id: section_ae3958c7
+          fields:
+            - id: text_0d91cfb9
+              display: text
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+        - id: section_vm_display_name
+          fields:
+            - id: vm_display_name
+              display: textField
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+        - id: section_vm_dns_name
+          fields:
+            - id: vm_dns_name
+              display: textField
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+        - id: section_vcpuCount
+          fields:
+            - id: vcpuCount
+              display: integerField
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+        - id: section_totalMemoryMB
+          fields:
+            - id: totalMemoryMB
+              display: dropDown
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+        - id: section_os
+          fields:
+            - id: os
+              display: dropDown
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+        - id: section_customizationSpec
+          fields:
+            - id: network
+              display: dropDown
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+        - id: section_vm_snapshot
+          fields:
+            - id: vm_snapshot
+              display: dropDown
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+        - id: section_a693fa95
+          fields:
+            - id: customizationSpec
+              display: dropDown
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+      title: General
+      state: {}
+    - id: page_47b44628
+      sections:
+        - id: section_fd077b1a
+          fields:
+            - id: text_dea21e88
+              display: text
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+        - id: section_56c51782
+          fields:
+            - id: owner
+              display: textField
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+        - id: section_dbf98d42
+          fields:
+            - id: description
+              display: textField
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+        - id: section_d04131a2
+          fields:
+            - id: category
+              display: dropDown
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+        - id: section_c6d8fcf2
+          fields:
+            - id: misc_notes
+              display: textField
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+      title: VM Notes
+      state: {}
+    - id: page_c61fcfed
+      sections:
+        - id: section_eaf15eec
+          fields:
+            - id: text_6abd7b51
+              display: text
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+        - id: section_83ca1d38
+          fields:
+            - id: c_drive_gb
+              display: integerField
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+        - id: section_3daa237b
+          fields:
+            - id: extra_disks
+              display: datagrid
+              state:
+                visible: true
+                read-only: false
+              signpostPosition: right-middle
+      title: Drive Configuration
+      state: {}
+schema:
+  text_0d91cfb9:
+    signpost: ''
+    type:
+      dataType: string
+    default: General request configurations
+    constraints: {}
+  vm_display_name:
+    label: VM Display Name
+    description: VM Display Name
+    signpost: >-
+      This is the name of the VM that will appear in the left hand pane of
+      vCenter
+    type:
+      dataType: string
+      isMultiple: false
+    constraints:
+      required: true
+  vm_dns_name:
+    label: VM DNS Name
+    description: VM DNS Name
+    signpost: >-
+      This is the name of the VM that will appear in the Virtual Machine Details
+      tile of vCenter
+    type:
+      dataType: string
+      isMultiple: false
+    constraints:
+      required: true
+  vcpuCount:
+    label: vCPU being requested
+    description: Number of vCPUs
+    signpost: Number of vCPUs
+    type:
+      dataType: integer
+      isMultiple: false
+    default: 2
+    constraints:
+      min-value: 2
+      max-value: 32
+  totalMemoryMB:
+    label: Memory being requested (MB)
+    description: Memory in MB
+    signpost: Memory in MB
+    type:
+      dataType: integer
+      isMultiple: false
+    default: 4096
+    valueList:
+      - value: 4096
+        label: '4096'
+      - value: 8192
+        label: '8192'
+      - value: 12288
+        label: '12288'
+      - value: 16384
+        label: '16384'
+      - value: 20480
+        label: '20480'
+      - value: 24576
+        label: '24576'
+      - value: 28672
+        label: '28672'
+      - value: 32768
+        label: '32768'
+    constraints:
+      min-value: 4096
+      max-value: 32768
+  os:
+    label: OS for VM
+    description: OS
+    signpost: OS
+    type:
+      dataType: string
+      isMultiple: false
+    default: Windows 2022
+    valueList:
+      - value: Windows 2022
+        label: Windows 2022
+      - value: Windows
+        label: Windows
+  network:
+    label: Network
+    description: Network
+    type:
+      dataType: string
+      isMultiple: false
+    default: VM Network
+    valueList:
+      - value: VM Network
+        label: VM Network
+      - value: vcf-ops-ds1-DVUplinks-30
+        label: vcf-ops-ds1-DVUplinks-30
+      - value: vcf-ops
+        label: vcf-ops
+  vm_snapshot:
+    label: Snapshot after deployment?
+    description: Snapshot after deployment?
+    signpost: Would you like a Snapshot taken after deployment?
+    type:
+      dataType: string
+      isMultiple: false
+    valueList:
+      - value: 'YES'
+        label: 'YES'
+      - value: 'NO'
+        label: 'NO'
+    constraints:
+      required: true
+  customizationSpec:
+    label: Customization Specification
+    description: Customization Specification
+    signpost: Customization Specification to be run
+    type:
+      dataType: string
+      isMultiple: false
+    valueList:
+      - value: Windows Customization Specification
+        label: Windows Customization Specification
+      - value: Windows Customization Specification v2
+        label: Windows Customization Specification v2
+      - value: Windows Customization Specification v3
+        label: Windows Customization Specification v3
+    constraints:
+      required: true
+  text_dea21e88:
+    type:
+      dataType: string
+    default: These will go into the Note tile of the VM in vCenter
+    constraints: {}
+  owner:
+    label: VM Owner (use email address)
+    description: Owner of VM (please use email address)
+    signpost: Owner of VM (please use email address)
+    type:
+      dataType: string
+      isMultiple: false
+    constraints:
+      required: true
+  description:
+    label: VM Description
+    signpost: 'VM Description: short description of the VM'
+    type:
+      dataType: string
+      isMultiple: false
+    constraints:
+      max-value: 256
+  category:
+    label: VM Category VM
+    description: Category of VM
+    signpost: 'VM Category: Production, Test, Development'
+    type:
+      dataType: string
+      isMultiple: false
+    default: TEST
+    valueList:
+      - value: TEST
+        label: TEST
+      - value: DEVELOPMENT
+        label: DEVELOPMENT
+      - value: PRODUCTION
+        label: PRODUCTION
+  misc_notes:
+    label: Misc _notes
+    description: VM Notes Misc
+    signpost: VM Notes Misc
+    type:
+      dataType: string
+      isMultiple: false
+    constraints:
+      required: true
+  text_6abd7b51:
+    type:
+      dataType: string
+    default: Drive Size and Labels to be included
+    constraints: {}
+  c_drive_gb:
+    label: C:\ Size (GB)
+    description: Boot drive. Must be at least the template disk size; it can only grow.
+    signpost: Boot drive. Must be at least the template disk size; it can only grow.
+    type:
+      dataType: integer
+      isMultiple: false
+    default: 150
+    constraints:
+      min-value: 150
+      max-value: 500
+  extra_disks:
+    label: Additional Drives (D:\, E:\, ...)
+    description: Add one row per extra drive. Each drive letter should only be used once.
+    signpost: Add one row per extra drive. Each drive letter should only be used once.
+    type:
+      dataType: complex
+      fields:
+        - label: Drive Letter
+          type:
+            dataType: string
+            isMultiple: false
+          default: D
+          valueList:
+            - value: D
+              label: D
+            - value: E
+              label: E
+            - value: F
+              label: F
+            - value: G
+              label: G
+            - value: H
+              label: H
+            - value: I
+              label: I
+            - value: J
+              label: J
+            - value: K
+              label: K
+            - value: L
+              label: L
+            - value: M
+              label: M
+          id: driveLetter
+        - label: Size (GB)
+          type:
+            dataType: integer
+            isMultiple: false
+          default: 50
+          constraints:
+            min-value: 1
+            max-value: 2048
+          id: sizeGB
+        - label: Volume Label
+          type:
+            dataType: string
+            isMultiple: false
+          default: Data
+          id: label
+      isMultiple: true
+    constraints:
+      required: true
+options:
+  externalValidations: []
